@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no" />
+  <title>公告</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-decoration: none;
+    }
+
+    .unline {
+      text-decoration: underline;
+    }
+
+    body {
+      font-size: 16px;
+    }
+
+    .ub {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .ub-ver {
+      flex-direction: column;
+    }
+
+    .ub-pc {
+      justify-content: center;
+    }
+
+    .ub-pe {
+      justify-content: flex-end;
+    }
+
+    .ub-ac {
+      align-items: center;
+    }
+
+    .ub-ae {
+      align-items: flex-end;
+    }
+
+    .ub-f1 {
+      flex: auto
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 0.28rem;
+      line-height: 0.4rem;
+      margin: 0.2rem 0.32rem;
+      color: #282828;
+    }
+
+    .imgBox {
+      white-space: nowrap;
+      width: 100%;
+      overflow-x: scroll;
+      padding: 0 0.32rem;
+    }
+
+    .imgBox img {
+      width: 5rem;
+      height: 2.54rem;
+      margin-right: 0.2rem;
+    }
+
+    .imgBox .onlyone {
+      width: 100%;
+      margin-right: 0;
+    }
+
+    .cont {
+      width: 100%;
+      overflow: auto;
+      padding: 0 0.28rem 0.48rem 0.28rem;
+      word-break: break-all;
+      color: #666;
+      line-height: 0.362rem;
+      font-size: 0.28rem;
+    }
+
+    .cont p {
+      margin: 0.2rem 0;
+    }
+
+    .file {
+      font-size: 0.24rem;
+      border-top: #D8D8D8 solid 0.02rem;
+      margin: 0 0.32rem;
+      padding: 0.32rem 0;
+      color: #333;
+    }
+
+    .file>div {
+      padding: 0.1rem 0;
+    }
+
+    .file .tit {
+      font-size: 0.28rem;
+      padding: 0;
+      color: #333;
+    }
+
+    .file .con {
+      font-size: 0.24rem;
+    }
+
+    .file .con .s {
+      color: #999;
+    }
+
+    .file .action {
+      color: #0091ff;
+    }
+
+    .file .icon {
+      width: 0.28rem;
+      height: 0.28rem;
+      margin-right: 0.22rem;
+      background-size: 100% 100%;
+    }
+
+    .icon.icon-link {
+      background-image: url('./icon-link.png');
+    }
+
+    .icon.icon-doc {
+      background-image: url('./icon-doc.png');
+    }
+
+    .icon.icon-pdf {
+      background-image: url('./icon-pdf.png');
+    }
+
+    .icon.icon-zip {
+      background-image: url('./icon-zip.png');
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div class="title" v-text="data.title"></div>
+    <div class="imgBox" v-if="imgUrl">
+      <img :src="item" alt="" class="img" v-for="item in imgUrl" :class="{'onlyone':imgUrl.length===1}">
+    </div>
+    <div class="cont" v-html="data.content"></div>
+    <div class="file" id="file" v-if="fileUrl">
+      <div class="tit">附件：</div>
+      <div v-for="item in fileUrl">
+        <div class="ub ub-ac con">
+          <i class="icon" :class="[item.isPdf?'icon-pdf':'icon-doc']"></i>
+          <div class="ub ub-f1 ub-ver name">
+            <div class="n" v-text="item.name"></div>
+            <div class="s" v-if="item.size">{{item.size}}MB</div>
+          </div>
+          <div class="action" @click="look(item.name,item.downloadUrl)">点击查看</div>
+        </div>
+      </div>
+      <div class="ub ub-ac con" v-if="data.link">
+        <i class="icon icon-link"></i>
+        <a class="action unline" :href="data.link" v-text="data.link"></a>
+      </div>
+    </div>
+  </div>
+</body>
+<!-- <script src="./data.js"></script> -->
+<script src="./vue.min.js"></script>
+<script>
+  ; (function (designWidth, maxWidth) {
+    var doc = document,
+      win = window,
+      docEl = doc.documentElement,
+      remStyle = document.createElement("style"),
+      tid;
+    function refreshRem() {
+      var width = docEl.getBoundingClientRect().width;
+      maxWidth = maxWidth || 540;
+      width > maxWidth && (width = maxWidth);
+      var rem = width * 100 / designWidth;
+      remStyle.innerHTML = 'html{font-size:' + rem + 'px;}';
+    }
+    document.getElementsByTagName('head')[0].appendChild(remStyle);
+    //要等 wiewport 设置好后才能执行 refreshRem，不然 refreshRem 会执行2次；
+    refreshRem();
+    win.addEventListener("resize", function () {
+      clearTimeout(tid); //防止执行两次
+      tid = setTimeout(refreshRem, 300);
+    }, false);
+    win.addEventListener("pageshow", function (e) {
+      if (e.persisted) { // 浏览器后退的时候重新计算
+        clearTimeout(tid);
+        tid = setTimeout(refreshRem, 300);
+      }
+    }, false);
+
+    // var _data = data.data.records[1]
+    // console.log(data.data.records)
+    //     os.getData()   获取数据
+    // os.queryFile(path)  查看文件
+    new Vue({
+      el: "#app",
+      data: function () {
+        return {
+          data: window.os ? JSON.parse(os.getData()) : {},
+          fileUrl: '',
+          imgUrl: ''
+        }
+      },
+      created() {
+        if (this.data.fileUrl) {
+          try {
+            this.fileUrl = JSON.parse(this.data.fileUrl)
+          } catch (error) {
+            this.fileUrl = ''
+          }
+        }
+        if (this.data.imgUrl) {
+          this.imgUrl = this.data.imgUrl.split(',')
+        }
+      },
+      methods: {
+        look(name,path) {
+          window.os && window.os.queryFile(name,path)
+        }
+      }
+    })
+
+  })(750, 750);
+</script>
+
+</html>

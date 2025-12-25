@@ -1,0 +1,128 @@
+<html>
+<head>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no"/>
+    <script src="https://maps.maplink.global"></script>
+    <style>
+		#map {
+			position: absolute;
+			top: 35px;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			z-index:1;
+		}
+		#open {
+			position: absolute;
+			top: 75px;
+			right: 10px;
+			z-index:2;
+		}
+    </style>
+</head>
+<body>
+<button onclick="centerMap();">Click here to center maps</button>
+<button id="open" onclick="centerMap();">全屏</button>
+<div id="map">
+</div>
+
+<script type="text/javascript">
+    <!--打标-->
+	function onDrawLineMarker(data) {
+        const dataJson = JSON.parse(data);
+<!--        const routePoints = dataJson.legs[0].points;-->
+        const routePoints = dataJson.points;
+<!--        alert("Android调用了JS的callJS方法"+dataJson.id);-->
+	    for (i = 0; i < routePoints.length; i++) {
+    	    maplinkMap.marker(routePoints[i], {
+		        popup: "<strong>"+dataJson.waybillNo+"\n"+dataJson.province+"\n"+dataJson.city+"\n"+dataJson.area+
+		        "\n"+dataJson.addressDetail+"</strong>"
+	        });
+        };
+        maplinkMap.fitBounds();
+    };
+
+    <!--路线规划 划线-->
+  	function onDrawLine(data) {
+        const dataJson = JSON.parse(data);
+<!--        const routePoints = dataJson.legs[0].points;-->
+        const routePoints = dataJson.points;
+	    let line = maplinkMap.line(routePoints, {
+		    color: "green"
+	    });
+	    maplinkMap.fitBounds();
+    };
+
+<!--	const apiKey = "put-your-api-key-here";-->
+	const apiKey = "2qJDouzeCW48VFc2sDYK9mdAJGWb54B5";
+	const maplinkMap = new MaplinkMap(apiKey, "map");
+
+<!--	const tripSolution = JSON.parse(`{-->
+<!--               "id": "123456789",-->
+<!--               "totalDistance": 17141,-->
+<!--               "totalNominalDuration": 824,-->
+<!--               "averageSpeed": 74.89,-->
+<!--               "totalSpeedProfilePenalty": 0,-->
+<!--               "legs": [-->
+<!--                    {-->
+<!--                         "distance": 17141,-->
+<!--                         "nominalDuration": 824,-->
+<!--                         "averageSpeed": 74.89,-->
+<!--                         "speedProfilePenalty": 0,-->
+<!--                         "points": [-->
+<!--                              {-->
+<!--                                   "latitude": 31.23593,-->
+<!--                                   "longitude": 121.48054-->
+<!--                              },-->
+<!--                              {-->
+<!--                                   "latitude": 31.14022,-->
+<!--                                   "longitude": 121.25056-->
+<!--                              },-->
+<!--                              {-->
+<!--                                   "latitude": 32.14022,-->
+<!--                                   "longitude": 131.25056-->
+<!--                              },-->
+<!--                              {-->
+<!--                                   "latitude": 30.14022,-->
+<!--                                   "longitude": 141.25056-->
+<!--                              }-->
+<!--                         ]-->
+<!--                    }-->
+<!--               ],-->
+<!--               "source": "MAPLINK"-->
+<!--          }`);-->
+
+<!--	const routePoints = tripSolution.legs[0].points;-->
+
+<!--	let line = maplinkMap.line(routePoints, {-->
+<!--		color: "green"-->
+<!--	});-->
+
+<!--    for (i = 0; i < routePoints.length; i++) {-->
+<!--    	maplinkMap.marker(routePoints[i], {-->
+<!--		popup: "<strong>'"+tripSolution.totalNominalDuration+"'</strong>"-->
+<!--	});-->
+<!--    };-->
+
+<!--	maplinkMap.marker(routePoints[0], {-->
+<!--&lt;!&ndash;		popup: "<strong>Ponto de Partida</strong>"&ndash;&gt;-->
+<!--		popup: "<strong>'"+tripSolution.totalNominalDuration+"'</strong>"-->
+<!--	});-->
+
+<!--	maplinkMap.marker(routePoints[routePoints.length - 1], {-->
+<!--&lt;!&ndash;		popup: "<strong>Ponto de Chegada</strong>"&ndash;&gt;-->
+<!--		popup: "<strong>Ponto de dffffffffffffffffffsd\nddddddnChegadadsfffffffffffffffffffffff\nfffffffffffffffffffffffffffffff</strong>"-->
+<!--	});-->
+
+<!--&lt;!&ndash;	maplinkMap.map.fitBounds([&ndash;&gt;-->
+<!--&lt;!&ndash;		[-18.86349618440999, -45.07599771022797],&ndash;&gt;-->
+<!--&lt;!&ndash;		[-18.96978686761352, -44.233883321285255]&ndash;&gt;-->
+<!--&lt;!&ndash;	]);&ndash;&gt;-->
+    maplinkMap.fitBounds();
+	function centerMap() {
+		maplinkMap.fitBounds();
+	}
+
+
+</script>
+</body>
+</html>

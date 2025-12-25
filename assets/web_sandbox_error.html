@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body,html{
+      width: 100vw;
+      height:100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+     .close{
+      position:absolute;
+      top: 0;
+      color: #999;
+      font-size: 36px;
+      font-weight: 400;
+      right: 20px;
+      transform: rotate(45deg);
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(255,0,0,0);
+      -webkit-appearance:none;
+    }
+    .refresh{
+      font-size: 16px;
+    font-family: PingFang SC, PingFang SC-Regular;
+    font-weight: 400;
+    text-align: left;
+    color: #999999;
+    line-height: 20px;
+    width: 200px;
+    height: 45px;
+    background: #f3f3f3;
+    color: #666;
+    border-radius: 40px;
+    line-height: 45px;
+    text-align: center;
+    margin-top:60px;
+    }
+    .back{
+      font-size: 16px;
+    font-family: PingFang SC, PingFang SC-Regular;
+    font-weight: 400;
+    text-align: left;
+    color: #999999;
+    line-height: 20px;
+    width: 200px;
+    height: 45px;
+    background: #f3f3f3;
+    color: #666;
+    border-radius: 40px;
+    line-height: 45px;
+    text-align: center;
+    margin-top: 20px;
+    }
+    img{
+      width:200px;
+      height: 200px;
+      margin-top: 20px;
+    }
+    .tip{
+      width: 84px;
+      height: 20px;
+      font-size: 14px;
+      font-family: PingFang SC, PingFang SC-Regular;
+      font-weight: 400;
+      text-align: center;
+      color: #999999;
+      line-height: 20px;
+    }
+
+
+
+    </style>
+    <script src="./dsBridge.js"></script>
+</head>
+<body>
+<div class="close" onclick="finish()" id="close">+</div>
+<img src="./web_sandbox_error.jpg" alt="图片异常">
+<div class="tip">页面加载失败</div>
+<div class="refresh" onclick="reload()">刷新</div>
+<div class="back" onclick="back()" id="back">返回</div>
+<script>
+      if(window.location.search?.indexOf("?isHomePage=true")>-1){
+        document.getElementById("back").style.display="none";
+        document.getElementById("close").style.display="none";
+      }
+
+          function finish(){
+             console.log("关闭");
+             let obj ={ method: "FinishPageChannel"};
+             callNative( obj );
+          }
+
+          function reload(){
+             console.log("刷新");
+             let obj ={ method: "ReloadChannel"};
+             callNative( obj );
+          }
+
+          function back(){
+             console.log("返回");
+             let obj ={ method: "GoBackChannel"};
+             callNative( obj );
+          }
+
+
+           function callNative(request){
+                dsBridge.call("jtH5CallNativeApi",request, function (responseData) {
+
+                 });
+            }
+
+         dsBridge.registerAsyn('jtNativeCallH5Api', function (args, responseCallback) {
+                    console.log(JSON.stringify(args));
+                    let info = JSON.parse(args)
+                    if(info.method=="BackChannel"){
+                        let obj ={ method: "GoBackChannel" };
+                        callNative( obj );
+                   }
+
+            });
+
+
+
+
+</script>
+</body>
+</html>

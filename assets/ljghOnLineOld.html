@@ -1,0 +1,259 @@
+<html>
+<head>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no"/>
+    <script src="https://maps.maplink.global"></script>
+    <style>
+		#map {
+			position: absolute;
+			top: 0px;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			z-index:1;
+		}
+		#open {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			z-index:2;
+		}
+    </style>
+</head>
+<body>
+<button id="open" onclick="callNative()">全屏</button>
+<div id="map">
+</div>
+
+<script type="text/javascript">
+	const apiKey = "2qJDouzeCW48VFc2sDYK9mdAJGWb54B5";
+	const maplinkMap = new MaplinkMap(apiKey, "map");
+	//打标变量
+    let markerTip = "";
+    //划线变量
+    let markerLine = "";
+    let sonMarkerLine = "";
+    const markers = [];
+    const lines = [];
+
+    const myIcon = maplinkMap.icon(
+        "icon_location.png",
+        null,
+        {
+            iconSize: [22, 25],
+            shadowSize: [12, 20],
+            iconAnchor: [10, 25],
+            shadowAnchor: [5, 10],
+            popupAnchor: [-3, -2]
+        });
+    <!--打标-->
+	function onDrawLineMarker(data) {
+        const dataJson = JSON.parse(data);
+        const routePoints = dataJson;
+        //删除旧图标
+        removeMarkers();
+	    for (i = 0; i < routePoints.length; i++) {
+	        if(i == 0){
+             markerTip = maplinkMap.marker(routePoints[i], {
+	                icon: myIcon,
+                    popup: "<strong>"+routePoints[i].longitude+","+routePoints[i].latitude+"</br>"
+                +routePoints[i].addressDetail+"</strong>"
+                });
+                markers.push(markerTip);
+	        } else {
+	            var d2dSonCount = routePoints[i].sonCount;
+	            if(d2dSonCount == 0){
+	                d2dSonCount = '';
+	            }else {
+	                d2dSonCount = 'x'+ d2dSonCount;
+	            }
+              markerTip = maplinkMap.marker(routePoints[i], {
+                    popup: "<strong>"+routePoints[i].waybillNo+"\n"+d2dSonCount+"</br>"
+                        +routePoints[i].longitude+","+routePoints[i].latitude+"</br>"
+                        +routePoints[i].province+"\n"+routePoints[i].city+"\n"+routePoints[i].area+
+                        "</br>"+routePoints[i].addressDetail+"</strong>"
+                });
+                markers.push(markerTip);
+	        };
+        };
+        maplinkMap.fitBounds();
+    };
+
+    <!--  打标并连线  -->
+    function onDrawMarkerAndLine(data) {
+        const dataJson = JSON.parse(data);
+        const routePoints = dataJson;
+        //删除旧图标
+        removeMarkers();
+        removeMarkers(markerLine);
+	    for (i = 0; i < routePoints.length; i++) {
+    	    if(i == 0){
+               markerTip = maplinkMap.marker(routePoints[i], {
+	                icon: myIcon,
+                    popup: "<strong>"+routePoints[i].longitude+","+routePoints[i].latitude+"</strong>"
+                });
+	        } else {
+	        var d2dSonCount = routePoints[i].sonCount;
+	            if(d2dSonCount == 0){
+	                d2dSonCount = '';
+	            }else {
+	                d2dSonCount = 'x'+ d2dSonCount;
+	            }
+              markerTip = maplinkMap.marker(routePoints[i], {
+                    popup: "<strong>"+routePoints[i].waybillNo+"\n"+d2dSonCount+"</br>"
+                        +routePoints[i].longitude+","+routePoints[i].latitude+"</br>"
+                        +routePoints[i].province+"\n"+routePoints[i].city+"\n"+routePoints[i].area+
+		                "</br>"+routePoints[i].addressDetail+"</strong>"
+                });
+	        };
+        };
+        markerLine = maplinkMap.line(routePoints, {
+		    color: "green"
+	    });
+        maplinkMap.fitBounds();
+    };
+
+    <!--  打标并连线 AB线详情 -->
+    function onDrawMarkerAndLineDetail(data) {
+        const dataJson = JSON.parse(data);
+        const routePoints = dataJson;
+        const sonRoutePoints = dataJson[0].sonRoutesBeans;
+<!--        alert("Android调用了JS的callJS方法"+data);-->
+<!--        alert("Android调用了JS的callJS方法"+dataJson[0].province);-->
+        //删除旧图标
+        removeMarkers();
+        removeMarkers(markerLine);
+        removeMarkers(lines);
+	    for (i = 0; i < routePoints.length; i++) {
+    	    if(i == 0){
+               markerTip = maplinkMap.marker(routePoints[i], {
+	                icon: myIcon,
+                    popup: "<strong>"+routePoints[i].longitude+","+routePoints[i].latitude+"</strong>"
+                });
+               markers.push(markerTip);
+	        } else {
+	        var d2dSonCount = routePoints[i].sonCount;
+	            if(d2dSonCount == 0){
+	                d2dSonCount = '';
+	            }else {
+	                d2dSonCount = 'x'+ d2dSonCount;
+	            }
+              markerTip = maplinkMap.marker(routePoints[i], {
+                    popup: "<strong>"+routePoints[i].waybillNo+"\n"+d2dSonCount+"</br>"
+                        +routePoints[i].longitude+","+routePoints[i].latitude+"</br>"
+                        +routePoints[i].province+"\n"+routePoints[i].city+"\n"+routePoints[i].area+
+		                "</br>"+routePoints[i].addressDetail+"</strong>"
+                });
+              markers.push(markerTip);
+	        };
+        };
+<!--        markerLine = maplinkMap.line(routePoints, {-->
+<!--		    color: "green"-->
+<!--	    });-->
+        for (i = 0; i < routePoints.length; i++) {
+            if (routePoints[i].sonRoutesBeans === null || routePoints[i].sonRoutesBeans === undefined) {
+                continue;
+            };
+            sonMarkerLine = maplinkMap.line(routePoints[i].sonRoutesBeans, {
+		        color: "green"
+	        });
+	        lines.push(sonMarkerLine);
+	        maplinkMap.fitBounds();
+        };
+         maplinkMap.fitBounds();
+    };
+
+    function onDrawMarkerAndLineDetailNew(data) {
+        const dataJson = JSON.parse(data);
+        const routePoints = dataJson;
+        //删除旧图标
+        removeMarkers();
+        removeMarkers(markerLine);
+        removeMarkers(lines);
+	    for (i = 0; i < routePoints.length; i++) {
+    	    if(i == 0){
+               markerTip = maplinkMap.marker(routePoints[i], {
+	                icon: myIcon,
+                    popup: "<strong>"+routePoints[i].longitude+","+routePoints[i].latitude+"</strong>"
+                });
+               markers.push(markerTip);
+	        } else {
+	        var d2dSonCount = routePoints[i].sonCount;
+	            if(d2dSonCount == 0){
+	                d2dSonCount = '';
+	            }else {
+	                d2dSonCount = 'x'+ d2dSonCount;
+	            }
+              markerTip = maplinkMap.marker(routePoints[i], {
+                    popup: "<strong>"+routePoints[i].waybillNo+"\n"+d2dSonCount+"</br>"
+                        +routePoints[i].longitude+","+routePoints[i].latitude+"</br>"
+                        +routePoints[i].province+"\n"+routePoints[i].city+"\n"+routePoints[i].area+
+		                "</br>"+routePoints[i].addressDetail+"</strong>"
+                });
+              markers.push(markerTip);
+	        };
+        };
+        for (i = 0; i < routePoints[0].points.length; i++) {
+           if (routePoints[0].points[i].points === null || routePoints[0].points[i].points === undefined) {
+                continue;
+            };
+            const decodePolyline = maplinkMap.decodePolyline(routePoints[0].points[i].points);
+	        sonMarkerLine = maplinkMap.line(decodePolyline, {
+		        color: "green"
+	        });
+	        lines.push(sonMarkerLine);
+	        maplinkMap.fitBounds();
+        };
+	      maplinkMap.fitBounds();
+    };
+
+       function onDrawMarkerAndLineSonDetail(data) {
+            //删除旧图标
+        	const decodePolyline = maplinkMap.decodePolyline(b64Decode(data));
+	        maplinkMap.line(decodePolyline, {
+		        color: "green"
+	        });
+	      maplinkMap.fitBounds();
+    };
+
+    <!--路线规划 划线-->
+  	function onDrawLine(data) {
+        const dataJson = JSON.parse(data);
+        const routePoints = dataJson;
+	    let line = maplinkMap.line(routePoints, {
+		    color: "green"
+	    });
+	    maplinkMap.fitBounds();
+    };
+
+    function b64Decode (str) {
+        return decodeURIComponent(atob(str));
+    };
+
+    //删除旧的标记
+    function removeMarker(marker) {
+		if (!marker) {
+			return;
+		}
+		maplinkMap.map.removeLayer(marker);
+	};
+    //批量删除标记
+	function removeMarkers() {
+         markers.forEach(function (marker) {
+                removeMarker(marker);
+         })
+    };
+
+    <!--    隐藏全屏按钮-->
+    function hideOpenAll(){
+        document.getElementById('open').style.display = 'none';
+    };
+
+    <!--调用原生-->
+    function callNative() {
+        bridge.toDrawLine();
+    };
+
+    maplinkMap.fitBounds();
+</script>
+</body>
+</html>

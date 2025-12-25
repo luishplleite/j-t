@@ -1,0 +1,13 @@
+waybill
+package
+house number
+hand
+door
+idCard
+face
+person
+signature
+box
+car
+logo
+clothing

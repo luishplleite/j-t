@@ -1,0 +1,179 @@
+[
+  {
+    "activityName": "ReceivedFragmentActivity",
+    "event": {
+      "event_desc": "收件任务",
+      "operation_type": "click",
+      "model_id": "1",
+      "model_name": "收件任务",
+      "first_page_name": "收件任务"
+    }
+  },
+  {
+    "activityName": "OrderDetailActivity",
+    "event": {
+      "event_desc": "收件任务-待收件-订单详情",
+      "operation_type": "click",
+      "model_id": "1",
+      "model_name": "订单详情",
+      "first_page_name": "收件任务",
+      "second_page_name": "待收件",
+      "third_page_name": "订单详情"
+    }
+  },
+  {
+    "activityName": "FreightDetailActivity2",
+    "event": {
+      "event_desc": "收件任务-已收件-运单详情",
+      "operation_type": "click",
+      "model_id": "1",
+      "model_name": "运单详情",
+      "first_page_name": "收件任务",
+      "second_page_name": "已收件",
+      "third_page_name": "运单详情"
+    }
+  },
+  {
+    "activityName": "DelivelyFragmentActivity",
+    "event": {
+      "event_desc": "派件任务",
+      "operation_type": "click",
+      "model_id": "2",
+      "model_name": "派件任务",
+      "first_page_name": "派件任务"
+    }
+  },
+  {
+    "activityName": "AddFreightActivity",
+    "event": {
+      "event_desc": "新建运单",
+      "operation_type": "click",
+      "model_id": "3",
+      "model_name": "新建运单",
+      "first_page_name": "新建运单"
+    }
+  },
+  {
+    "activityName": "ReceiptScanActivity",
+    "event": {
+      "event_desc": "收件扫描",
+      "operation_type": "click",
+      "model_id": "4",
+      "model_name": "收件扫描",
+      "first_page_name": "收件扫描"
+    }
+  },
+  {
+    "activityName": "OfflineRecordsActivity",
+    "event": {
+      "event_desc": "离线记录",
+      "operation_type": "click",
+      "model_id": "7",
+      "model_name": "离线记录",
+      "first_page_name": "离线记录"
+    }
+  },
+  {
+    "activityName": "CollectionScanActivity",
+    "event": {
+      "event_desc": "代理点收入扫描",
+      "operation_type": "click",
+      "model_id": "8",
+      "model_name": "代理点收入扫描",
+      "first_page_name": "代理点收入扫描"
+    }
+  },
+  {
+    "activityName": "OutStorehouseActivity",
+    "event": {
+      "event_desc": "出仓扫描",
+      "operation_type": "click",
+      "model_id": "9",
+      "model_name": "出仓扫描",
+      "first_page_name": "出仓扫描"
+    }
+  },
+  {
+    "activityName": "QuestionScanActivity",
+    "event": {
+      "event_desc": "问题件扫描",
+      "operation_type": "click",
+      "model_id": "10",
+      "model_name": "问题件扫描",
+      "first_page_name": "问题件扫描"
+    }
+  },
+  {
+    "activityName": "UserCenterActivity",
+    "event": {
+      "event_desc": "个人中心",
+      "operation_type": "click",
+      "model_id": "12",
+      "model_name": "个人中心",
+      "first_page_name": "个人中心"
+    }
+  },
+  {
+    "activityName": "DataDownloadUpdateActivity",
+    "event": {
+      "event_desc": "基础数据",
+      "operation_type": "click",
+      "model_id": "12",
+      "model_name": "个人中心",
+      "first_page_name": "个人中心",
+      "second_page_name": "基础数据"
+    }
+  },
+  {
+    "activityName": "ChangePasswordActivity",
+    "event": {
+      "event_desc": "修改密码",
+      "operation_type": "click",
+      "model_id": "12",
+      "model_name": "修改密码",
+      "first_page_name": "个人中心",
+      "second_page_name": "修改密码"
+    }
+  },
+  {
+    "activityName": "ShareQrCodeActivity",
+    "event": {
+      "event_desc": "扫码寄件",
+      "operation_type": "click",
+      "model_id": "12",
+      "model_name": "扫码寄件",
+      "first_page_name": "个人中心",
+      "second_page_name": "扫码寄件"
+    }
+  },
+  {
+    "activityName": "ExpressTrackingActivity",
+    "event": {
+      "event_desc": "快件跟踪",
+      "operation_type": "click",
+      "model_id": "14",
+      "model_name": "快件跟踪",
+      "first_page_name": "快件跟踪"
+    }
+  },
+  {
+    "activityName": "FreightQueryActivity",
+    "event": {
+      "event_desc": "运费查询",
+      "operation_type": "click",
+      "model_id": "15",
+      "model_name": "运费查询",
+      "first_page_name": "运费查询"
+    }
+  },
+  {
+    "activityName": "ContrabandQueryActivity",
+    "event": {
+      "event_desc": "违禁品查询",
+      "operation_type": "click",
+      "model_id": "16",
+      "model_name": "违禁品查询",
+      "first_page_name": "违禁品查询"
+    }
+  }
+]
